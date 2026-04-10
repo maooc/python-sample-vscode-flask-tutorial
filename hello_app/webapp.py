@@ -1,6 +1,7 @@
 # Entry point for the application.
-from . import app    # For application discovery by the 'flask' command. 
-from . import views  # For import side-effects of setting up routes. 
+import uvicorn
+from . import app    # FastAPI application instance
+from . import views  # Import routes
 
-# Time-saver: output a URL to the VS Code terminal so you can easily Ctrl+click to open a browser
-# print('http://127.0.0.1:5000/hello/VSCode')
+if __name__ == "__main__":
+    uvicorn.run("hello_app.webapp:app", host="127.0.0.1", port=8000, reload=True)
