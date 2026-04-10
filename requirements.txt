@@ -1,1 +1,3 @@
-Flask
+fastapi
+uvicorn[standard]
+jinja2
