@@ -1,28 +1,33 @@
 from datetime import datetime
-from flask import Flask, render_template
-from . import app
+from fastapi import Request
+from fastapi.responses import FileResponse
+from pathlib import Path
+from . import app, templates, BASE_DIR
 
-@app.route("/")
-def home():
-    return render_template("home.html")
+@app.get("/")
+async def home(request: Request):
+    return templates.TemplateResponse("home.html", {"request": request})
 
-@app.route("/about/")
-def about():
-    return render_template("about.html")
+@app.get("/about/")
+async def about(request: Request):
+    return templates.TemplateResponse("about.html", {"request": request})
 
-@app.route("/contact/")
-def contact():
-    return render_template("contact.html")
+@app.get("/contact/")
+async def contact(request: Request):
+    return templates.TemplateResponse("contact.html", {"request": request})
 
-@app.route("/hello/")
-@app.route("/hello/<name>")
-def hello_there(name = None):
-    return render_template(
+@app.get("/hello/")
+@app.get("/hello/{name}")
+async def hello_there(request: Request, name: str = None):
+    return templates.TemplateResponse(
         "hello_there.html",
-        name=name,
-        date=datetime.now()
+        {
+            "request": request,
+            "name": name,
+            "date": datetime.now()
+        }
     )
 
-@app.route("/api/data")
-def get_data():
-    return app.send_static_file("data.json")
+@app.get("/api/data")
+async def get_data():
+    return FileResponse(BASE_DIR / "static" / "data.json")
